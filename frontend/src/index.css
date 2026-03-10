@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0a0b0f;
+    --bg-secondary: #111318;
+    --bg-card: #161820;
+    --bg-elevated: #1c1f28;
+    --border: #252836;
+    --border-bright: #343748;
+    --text-primary: #e8eaf2;
+    --text-secondary: #8b91a8;
+    --text-muted: #555b70;
+    --accent: #4f8ef7;
+    --accent-glow: rgba(79, 142, 247, 0.15);
+    --accent-hover: #6fa2ff;
+    --success: #3dd68c;
+    --warning: #f59e0b;
+    --danger: #f43f5e;
+    --danger-glow: rgba(244, 63, 94, 0.15);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-bright);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: 'Space Mono', monospace;
+  }
+
+  .card {
+    @apply rounded-2xl border;
+    background: var(--bg-card);
+    border-color: var(--border);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+    background: var(--accent);
+    &:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .btn-ghost {
+    @apply px-5 py-2.5 rounded-xl font-medium transition-all duration-200;
+    color: var(--text-secondary);
+    &:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 rounded-xl font-semibold transition-all duration-200;
+    background: var(--danger);
+    color: white;
+    &:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 20px var(--danger-glow);
+    }
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl outline-none transition-all duration-200;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 0.925rem;
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+    &.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
+    &.offline { background: var(--text-muted); }
+    &.connecting { background: var(--warning); animation: pulse 1s infinite; }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Session viewer canvas */
+.session-canvas {
+  cursor: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Remote cursor overlay */
+.remote-cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 50;
+  width: 20px;
+  height: 20px;
+  transform: translate(-2px, -2px);
+}
